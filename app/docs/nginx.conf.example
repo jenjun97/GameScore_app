@@ -1,0 +1,37 @@
+# Linode 上的 Nginx 設定（實際檔案：/etc/nginx/conf.d/linode-api.conf）
+# 前端放在 GitHub Pages，這台主機只負責把 API 轉給後端
+# 用網址最前面的名稱區分系統：/gamescore/ → 遊戲記分表後端（127.0.0.1:8081）
+# 以後新增系統：照 /gamescore/ 的寫法多加一段 location /新名稱/，轉到它自己的 port
+#
+# 這是申請 HTTPS 憑證「之前」的內容；執行 certbot --nginx 之後，certbot 會自動加上 443 和憑證的設定
+# 改完後執行：nginx -t（檢查設定）→ systemctl reload nginx（套用）
+# 詳細步驟見 docs/佈版說明.md 的 4-4（第一次設定）和 6-4（之後修改）
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name 172-233-76-34.ip.linodeusercontent.com;
+
+    # 不對外顯示 Nginx 版本號
+    server_tokens off;
+    # 記分 API 不會上傳大檔案，請求內容最大 1MB
+    client_max_body_size 1m;
+
+    # 遊戲記分表：/gamescore/api/sessions → http://127.0.0.1:8081/api/sessions
+    # proxy_pass 最後的「/」代表把網址前面的 /gamescore 拿掉再轉給後端
+    location /gamescore/ {
+        proxy_pass http://127.0.0.1:8081/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # 告訴後端「對外的網址前面還有 /gamescore」
+        # 後端（server.forward-headers-strategy=framework）會用它產生正確的網址，Swagger 頁面才打得開
+        proxy_set_header X-Forwarded-Prefix /gamescore;
+    }
+
+    # 其他網址都不提供（前端放在 GitHub Pages）
+    location / {
+        return 404;
+    }
+}

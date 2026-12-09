@@ -1,0 +1,15 @@
+/* 全站共用樣式（顏色由 Vuetify 主題控制，見 plugins/vuetify.ts） */
+
+/* 內容最寬多少：手機上滿版，寬螢幕上置中，不會拉得太寬不好讀 */
+.page-narrow {
+  max-width: 600px;
+}
+
+.page-wide {
+  max-width: 800px;
+}
+
+/* 數字對齊：每個數字寬度一樣，表格裡的分數比較整齊 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
