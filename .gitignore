@@ -12,3 +12,15 @@
 /.classpath
 /.project
 /logs
+/app/backend/.classpath
+/app/backend/.factorypath
+/app/backend/.mvn/wrapper/maven-wrapper.properties
+/app/backend/.project
+/app/backend/.settings/org.eclipse.core.resources.prefs
+/app/backend/.settings/org.eclipse.jdt.apt.core.prefs
+/app/backend/.settings/org.eclipse.jdt.core.prefs
+/app/backend/.settings/org.eclipse.m2e.core.prefs
+/app/backend/.settings/org.springframework.ide.eclipse.prefs
+/app/backend/target/classes/META-INF/MANIFEST.MF
+/app/backend/target/classes/META-INF/maven/com.gamescore/gamescore-backend/pom.properties
+/app/backend/target/classes/META-INF/maven/com.gamescore/gamescore-backend/pom.xml
